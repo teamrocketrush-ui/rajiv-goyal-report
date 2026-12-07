@@ -289,7 +289,7 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
       <div class="hb-top">
         <div class="hb-left">
           <div class="hb-eyebrow">Total Followers</div>
-          <div class="hb-number">4,474</div>
+          <div class="hb-number" id="hbNumber">4,474</div>
           <div class="hb-sub">As of <span id="followersAsOf">Oct 31, 2026</span></div>
         </div>
         <div class="hb-stats">
@@ -354,6 +354,7 @@ const MONTHS = {
     engagements: [8, 2, 5, 6, 7, 129, 52, 16, 8, 7, 5, 273, 48, 39, 839, 240, 89, 69, 47, 10, 32, 24, 11, 7, 9, 18, 10, 14, 17, 34, 14],
     followers: [8, 1, 1, 3, 2, 74, 18, 7, 3, 3, 0, 158, 21, 12, 193, 104, 29, 20, 17, 7, 7, 13, 5, 7, 5, 9, 15, 7, 9, 20, 13],
     totalImp: 861861, totalEng: 2089, totalFol: 791,
+    totalFollowers: 4474, followersAsOf: "Oct 31, 2026",
     peakDay: "Oct 12", peakVal: "240,838",
     impTagClass: "amber", impTagText: "🔥 Viral month",
     audience: {
@@ -383,7 +384,7 @@ const MONTHS = {
     peakVal: "3,566",
     impTagClass: "blue",
     impTagText: "📈 Good month",
-    followersAsOf: "Sep 30, 2026",
+    totalFollowers: 3724, followersAsOf: "Sep 30, 2026",
     audience: {
       locations: [{name:"Greater Delhi Area", pct:38}, {name:"Mumbai Metropolitan Region", pct:15}, {name:"Greater Bengaluru Area", pct:12}, {name:"Noida", pct:6}, {name:"Greater Hyderabad Area", pct:2}, {name:"Greater Chennai Area", pct:2}],
       seniority: [{name:"Senior", pct:24, color:"#6366F1"}, {name:"Director", pct:18, color:"#8B5CF6"}, {name:"CXO", pct:13, color:"#A78BFA"}, {name:"VP", pct:10, color:"#C4B5FD"}, {name:"Manager", pct:9, color:"#DDD6FE"}, {name:"Entry", pct:7, color:"#EDE9FE"}],
@@ -410,6 +411,7 @@ const MONTHS = {
     engagements: [0, 0, 0, 1, 0, 0, 0, 0, 0, 146, 35, 33, 24, 18, 8, 4, 37, 20, 8, 136, 266, 13, 33, 13, 9, 6, 26, 1, 3, 6, 16],
     followers: [2, 4, 2, 12, 5, 11, 5, 4, 6, 22, 18, 10, 7, 5, 0, 0, 13, 13, 8, 41, 145, 13, 6, 10, 17, 8, 7, 2, 2, 2, 16],
     totalImp: 224134, totalEng: 862, totalFol: 416,
+    totalFollowers: 3558, followersAsOf: "Aug 31, 2026",
     peakDay: "Aug 21", peakVal: "144,886",
     impTagClass: "amber", impTagText: "🔥 Viral month",
     audience: {
@@ -502,8 +504,8 @@ function switchMonth(val){
     set('mbPeak','—');set('mbPeakS','See monthly');
     set('impSub','All months combined — daily impressions');
     set('folSub','All months combined — follower growth');
-  const asOfAll=document.getElementById('followersAsOf');
-  if(asOfAll){const keys=Object.keys(MONTHS);const lastRange=MONTHS[keys[keys.length-1]].range;const parts=lastRange.split('–');asOfAll.textContent=parts.length>1?parts[1].trim():lastRange;}
+  const latestM=Object.values(MONTHS).reduce((a,b)=>Date.parse(b.followersAsOf)>Date.parse(a.followersAsOf)?b:a);const tfA=latestM.totalFollowers;
+  set('hbNumber',tfA!=null?tfA.toLocaleString():'—');set('kpiFolTag',tfA!=null?`Total: ${tfA.toLocaleString()}`:'Total: —');set('followersAsOf',tfA!=null?latestM.followersAsOf:'—');
     IC.data.labels=combLabels;IC.data.datasets[0].data=combImp;IC.update();
     FC.data.labels=combLabels;FC.data.datasets[0].data=combFol;FC.update();
     drawSparkline('spark1',combImp,'#6366F1','rgba(99,102,241,0.12)');
@@ -533,8 +535,8 @@ function switchMonth(val){
     set('mbPeak',d.peakDay);set('mbPeakS',`${d.peakVal} impressions`);
     set('impSub',`Post views — ${d.range}`);
     set('folSub',`New followers per day — ${d.label}`);
-  const asOf=document.getElementById('followersAsOf');
-  if(asOf){const parts=d.range.split('–');asOf.textContent=parts.length>1?parts[1].trim():d.range;}
+  const tfM=d.totalFollowers;
+  set('hbNumber',tfM!=null?tfM.toLocaleString():'—');set('kpiFolTag',tfM!=null?`Total: ${tfM.toLocaleString()}`:'Total: —');set('followersAsOf',tfM!=null?d.followersAsOf:'—');
     IC.data.labels=d.labels;IC.data.datasets[0].data=d.impressions;IC.update();
     FC.data.labels=d.labels;FC.data.datasets[0].data=d.followers;FC.update();
     drawSparkline('spark1',d.impressions,'#6366F1','rgba(99,102,241,0.12)');
